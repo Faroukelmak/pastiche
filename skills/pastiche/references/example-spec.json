@@ -1,0 +1,210 @@
+{
+ "reference": "https://example.com",
+ "measured": "2026-12-30, Chrome, 1920x901 (usable width 1905)",
+ "motion": [
+  {
+   "id": "cards: reveal, opacity",
+   "run": "bento",
+   "clone": "First chat /mara/first",
+   "prop": "opacity",
+   "from": 0,
+   "to": 1,
+   "start": 30,
+   "dur": 600,
+   "ease": "outExpo"
+  },
+  {
+   "id": "cards: reveal, y",
+   "run": "bento",
+   "clone": "First chat /mara/first",
+   "prop": "y",
+   "from": 24,
+   "to": 0,
+   "start": 30,
+   "dur": 600,
+   "ease": "outExpo"
+  },
+  {
+   "id": "cards: delay of card 2",
+   "run": "bento",
+   "clone": "What brings",
+   "prop": "opacity",
+   "from": 0,
+   "to": 1,
+   "start": 90,
+   "dur": 600,
+   "ease": "outExpo"
+  },
+  {
+   "id": "cards: delay of card 4",
+   "run": "bento",
+   "clone": "The day before",
+   "prop": "opacity",
+   "from": 0,
+   "to": 1,
+   "start": 210,
+   "dur": 600,
+   "ease": "outExpo"
+  },
+  {
+   "id": "FAQ: answer",
+   "run": "faq",
+   "clone": "faq-a",
+   "prop": "opacity",
+   "from": 0,
+   "to": 1,
+   "start": 32,
+   "dur": 367,
+   "ease": "outExpo"
+  },
+  {
+   "id": "tabs: fade",
+   "run": "tab",
+   "clone": "swap",
+   "prop": "opacity",
+   "from": 0,
+   "to": 1,
+   "start": 20,
+   "dur": 200,
+   "ease": "linear"
+  }
+ ],
+ "layout": [
+  {
+   "id": "hero title",
+   "clone": "h1",
+   "nth": 0,
+   "1920": {
+    "h": 173,
+    "font": 80
+   }
+  },
+  {
+   "id": "hero button",
+   "clone": ".cta",
+   "nth": 0,
+   "1920": {
+    "w": 312,
+    "h": 64,
+    "radius": 14
+   }
+  },
+  {
+   "id": "hero demo",
+   "clone": ".show",
+   "nth": 0,
+   "1920": {
+    "w": 1292,
+    "h": 728,
+    "radius": 16
+   }
+  },
+  {
+   "id": "section title",
+   "clone": "[data-s=steps] h2",
+   "nth": 0,
+   "1920": {
+    "w": 614,
+    "h": 176,
+    "font": 56
+   }
+  },
+  {
+   "id": "open step",
+   "clone": ".step",
+   "nth": 0,
+   "1920": {
+    "w": 614,
+    "h": 95,
+    "radius": 22
+   }
+  },
+  {
+   "id": "closed step",
+   "clone": ".step",
+   "nth": 1,
+   "1920": {
+    "w": 614,
+    "h": 65,
+    "radius": 22
+   }
+  },
+  {
+   "id": "step media",
+   "clone": ".media",
+   "nth": 0,
+   "1920": {
+    "w": 614,
+    "h": 768,
+    "radius": 22
+   }
+  },
+  {
+   "id": "tab bar",
+   "clone": "[role=tablist]",
+   "nth": 0,
+   "1920": {
+    "h": 44,
+    "radius": 14
+   }
+  },
+  {
+   "id": "assistant panel",
+   "clone": ".panel",
+   "nth": 0,
+   "1920": {
+    "w": 1292,
+    "h": 620,
+    "radius": 28
+   }
+  },
+  {
+   "id": "wide card",
+   "clone": ".art",
+   "nth": 0,
+   "1920": {
+    "w": 856,
+    "h": 368,
+    "radius": 22
+   }
+  },
+  {
+   "id": "narrow card",
+   "clone": ".art",
+   "nth": 1,
+   "1920": {
+    "w": 420,
+    "h": 368,
+    "radius": 22
+   }
+  },
+  {
+   "id": "question",
+   "clone": ".faq",
+   "nth": 0,
+   "1920": {
+    "w": 694,
+    "h": 76,
+    "radius": 22
+   }
+  },
+  {
+   "id": "closing title",
+   "clone": "#start h2",
+   "nth": 0,
+   "1920": {
+    "h": 152,
+    "font": 80
+   }
+  },
+  {
+   "id": "closing button",
+   "clone": "#start a",
+   "nth": 0,
+   "1920": {
+    "h": 72,
+    "radius": 20
+   }
+  }
+ ]
+}

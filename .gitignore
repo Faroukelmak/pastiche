@@ -1,0 +1,5 @@
+node_modules/
+.icons/
+.rs/
+dist/
+.DS_Store

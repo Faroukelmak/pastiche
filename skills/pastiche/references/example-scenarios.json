@@ -1,0 +1,19 @@
+[
+ {
+  "id": "bento",
+  "find": ".art",
+  "ms": 1800
+ },
+ {
+  "id": "faq",
+  "find": ".faq",
+  "click": ".faq:nth-child(2) button",
+  "ms": 1200
+ },
+ {
+  "id": "tab",
+  "find": "#assistant [role=tablist]",
+  "click": "text=In team chat",
+  "ms": 900
+ }
+]
