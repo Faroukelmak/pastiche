@@ -1,11 +1,14 @@
 @import "./base.css";
-@source "./cal.tsx"; @source "./cal-demos.tsx"; @source "./cal-brand.tsx"; @source "./demo.tsx"; @source "./lib.tsx";
+@source "./cal.tsx"; @source "./cal-demos.tsx"; @source "./cal-brand.tsx"; @source "./demo.tsx"; @source "./lib.tsx"; @source "./nav.tsx"; @source "./parts.tsx"; @source "./pages.tsx";
 @import "@fontsource/cal-sans/latin.css"; @import "@fontsource/cal-sans/latin-500.css"; @import "@fontsource/cal-sans/latin-600.css"; @import "@fontsource/cal-sans/latin-700.css";
 @theme { --font-sans: "Cal Sans", system-ui, sans-serif; --font-mono: ui-monospace, Menlo, Consolas, monospace;
   --color-ink: #242424; --color-text: #374151; --color-muted: #6a6e78; --color-quiet: #858993; --color-field: #f3f4f6; --color-line: #e5e7eb; --color-night: #111;
-  --ease-hp: cubic-bezier(.19, 1, .22, 1); --ease-out: cubic-bezier(0, 0, .2, 1); --shadow-card: 0 0 0 1px rgb(15 35 75 / .07), 0 1px 2px rgb(15 35 75 / .04); }
+  --ease-hp: cubic-bezier(.19, 1, .22, 1); --ease-pop: cubic-bezier(.22, 1, .36, 1); --ease-out: cubic-bezier(0, 0, .2, 1); --shadow-card: 0 0 0 1px rgb(15 35 75 / .07), 0 1px 2px rgb(15 35 75 / .04); }
 body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; }
 :focus-visible { outline: 2px solid #242424; outline-offset: 2px; }
 /* The browser windows inside the demos use the system face, as on the reference. */
 .ui { font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
 .wire { stroke-dasharray: 1; transition: stroke-dashoffset .9s cubic-bezier(.19, 1, .22, 1); }
+@keyframes swap-in { from { opacity: 0; transform: translateY(4px) } }
+@keyframes content-in { from { filter: blur(2px) } }
+@keyframes roll { to { transform: translateY(-50%) } }

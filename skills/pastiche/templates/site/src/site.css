@@ -1,0 +1,10 @@
+@import "tailwindcss";
+/* Measured tokens go here, once, for every page. */
+@theme { --font-sans: system-ui, sans-serif; --color-ink: #1c1c1c; --color-muted: #6b6f76; --color-field: #f4f4f5; --color-line: #e4e4e7;
+  --ease-pop: cubic-bezier(.22, 1, .36, 1); --shadow-card: 0 0 0 1px rgb(0 0 0 / .07), 0 1px 2px rgb(0 0 0 / .04); }
+body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); background: #fff; -webkit-font-smoothing: antialiased; }
+button { cursor: pointer; }
+:focus-visible:not(input) { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+@keyframes dot { 0%, 60%, 100% { transform: none; opacity: .35 } 30% { transform: translateY(-3px); opacity: 1 } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px) } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

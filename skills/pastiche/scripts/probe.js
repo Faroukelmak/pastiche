@@ -27,7 +27,7 @@ window.__rs = (() => {
     return { viewport: [innerWidth, innerHeight], scroller: s === document.scrollingElement ? 'window' : name(s).slice(0, 60), height: s.scrollHeight, sections,
       tokens: { color: topN(tally.color, 8), background: topN(tally.background, 8), type: topN(tally.type, 14), radius: topN(tally.radius, 8), shadow: topN(tally.shadow, 5), gap: topN(tally.gap, 8) },
       components: Object.entries(groups).map(([parent, g]) => ({ parent, ...g })).slice(0, 14),
-      sensitive: !!document.querySelector('input[type=password],input[autocomplete*="cc-"]') };
+      sensitive: document.querySelector('input[autocomplete*="cc-"],input[name*="cardnumber" i],iframe[src*="stripe.com"],iframe[src*="paypal.com"],iframe[src*="adyen.com"],iframe[src*="braintree"]') ? 'payment' : document.querySelector('input[type=password]') ? 'password' : false };
   }
 
   const bez = (a, b, c, d) => x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x; for (let i = 0; i < 22; i++) { const v = 3 * a * t * (1 - t) ** 2 + 3 * c * t * t * (1 - t) + t ** 3; v < x ? lo = t : hi = t; t = (lo + hi) / 2; } return 3 * b * t * (1 - t) ** 2 + 3 * d * t * t * (1 - t) + t ** 3; };
@@ -111,5 +111,5 @@ window.__rs = (() => {
   const brief = r => (r.sweep ? 'scroll sweep' : r.frames + 'f ' + r.fps + 'fps @' + r.scrollTop) + '\n' + r.motions.map(m => r.sweep ? `${m.el} | ${m.prop} ${m.from}→${m.to} | scroll ${m.s0}→${m.s1} nl${m.nonlinear}` : `${m.el} | ${m.prop} ${m.from}→${m.to} | ${m.start}+${m.dur} ${m.ease} r${m.rmse}`).join('\n');
   // browser tools truncate long strings: return slices, without url queries that some tools block
   const cut = v => { const s = (typeof v === 'string' ? v : v.motions ? brief(v) : JSON.stringify(v)).replace(/\?[^\s"')]*=[^\s"')]*/g, ''), o = []; for (let i = 0; i < s.length; i += 900) o.push(s.slice(i, i + 900)); return o; };
-  return { cut, film, boxes, map, assets, record, sweep, jump, brief, scroller, name };
+  return { cut, film, boxes, map, assets, record, sweep, jump, brief, scroller, name, fit };
 })();

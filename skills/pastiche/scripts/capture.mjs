@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // node capture.mjs --url URL --out DIR [--scenarios file.json] [--widths 1440,820,390] [--height 900]
+//                 [--sign-in]  (password fields accepted: layout only, never on payment or banking pages)
 // Runs probe.js on a page: map + screenshots per width, then every scenario at the first width.
 // scenario: { id, y, wait, click: "css" | "text=…", jump: 1700, ms, root }  or  { id, sweep: [from, to, step] }
 // find: "css" scrolls to that element: before a click, or as the measured jump itself (entrance reveals)
@@ -8,14 +9,14 @@ const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ?
 const here = path.dirname(fileURLToPath(import.meta.url)), url = arg('url'), out = arg('out');
 if (!url || !out) { console.error('usage: --url URL --out DIR'); process.exit(1); }
 const req = createRequire(process.env.PLAYWRIGHT_FROM ? path.join(process.env.PLAYWRIGHT_FROM, 'x.js') : path.join(here, 'x.js')), { chromium } = req('playwright');
-const target = /^https?:/.test(url) ? url : pathToFileURL(path.resolve(url)).href, H = +arg('height', 900), widths = arg('widths', '1440,820,390').split(',').map(Number);
+const target = /^https?:/.test(url) ? url : pathToFileURL(path.resolve(url.split('#')[0])).href + (url.includes('#') ? url.slice(url.indexOf('#')) : ''), H = +arg('height', 900), widths = arg('widths', '1440,820,390').split(',').map(Number);
 const probe = fs.readFileSync(path.join(here, 'probe.js'), 'utf8'), scen = arg('scenarios') ? JSON.parse(fs.readFileSync(arg('scenarios'), 'utf8')) : [];
 fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined }), res = { url: target, maps: {}, layout: {}, runs: {}, errors: [] };
 const sel = arg('layout') ? JSON.parse(fs.readFileSync(arg('layout'), 'utf8')) : null;   // spec.json: also measure its layout selectors
 const open = async w => { const p = await b.newPage({ viewport: { width: w, height: H }, bypassCSP: true }); p.on('pageerror', e => res.errors.push(e.message)); await p.goto(target, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(1500); await p.evaluate(probe); return p; };
 for (const w of widths) { const p = await open(w); const m = await p.evaluate(() => __rs.map()); res.maps[w] = m; res.assets ??= await p.evaluate(() => __rs.assets());
-  if (m.sensitive) { console.error('STOP: login or payment fields on this page. Do not rebuild it.'); process.exit(2); }
+  if (m.sensitive === 'payment' || m.sensitive && !process.argv.includes('--sign-in')) { console.error(m.sensitive === 'payment' ? 'STOP: payment fields on this page. Do not rebuild it.' : 'STOP: password field. For the sign-in or sign-up page of the site being copied, read "Sign-in and sign-up pages" in SKILL.md, then add --sign-in.'); process.exit(2); }
   res.overflow = { ...res.overflow, [w]: await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) };
   // text cut at the screen edge: invisible to scrollWidth when a parent clips it
   res.cut = { ...res.cut, [w]: await p.evaluate(() => [...document.querySelectorAll('body *')].filter(e => { const t = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()), r = e.getBoundingClientRect(); if (!t || !r.width || (r.right <= innerWidth + 2 && r.left >= -2)) return false; for (let a = e; a && a !== document.body; a = a.parentElement) { const c = getComputedStyle(a); if (/auto|scroll/.test(c.overflowX) || a.getAttribute('aria-hidden') === 'true' || c.opacity === '0' || c.position === 'fixed' || a.getAnimations().some(x => x.effect.getTiming().iterations === Infinity)) return false; } return true; }).slice(0, 12).map(e => __rs.name(e)))  };

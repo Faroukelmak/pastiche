@@ -1,0 +1,7 @@
+import type { ReactNode } from 'react'
+import { features, NAME } from './content/site'
+import { Link } from './router'
+export const cx = (...a: (string | false | undefined)[]) => a.filter(Boolean).join(' ')
+export const Button = ({ to, dark, children }: { to: string; dark?: boolean; children: ReactNode }) => <Link to={to} className={cx('inline-flex h-10 items-center rounded-xl px-4 text-sm font-medium transition-colors duration-150', dark ? 'bg-ink text-white hover:bg-ink/85' : 'shadow-card hover:bg-field')}>{children}</Link>
+/* Shared by every public page: measured once, on the landing page. */
+export const Page = ({ children }: { children: ReactNode }) => <><header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur"><div className="mx-auto flex h-16 max-w-[1120px] items-center gap-6 px-5 text-sm"><Link to="/" className="text-lg font-semibold">{NAME}</Link><nav aria-label="Main" className="flex gap-4 max-sm:hidden">{features.map(f => <Link key={f.slug} to={'/features/' + f.slug} className="text-muted transition-colors duration-150 hover:text-ink">{f.name}</Link>)}</nav><span className="ml-auto" /><Link to="/sign-in">Sign in</Link></div></header><main>{children}</main><footer className="mt-24 border-t border-line"><div className="mx-auto flex max-w-[1120px] flex-wrap gap-6 px-5 py-10 text-sm text-muted"><span>{NAME}, a design study. Everything here is invented.</span>{features.map(f => <Link key={f.slug} to={'/features/' + f.slug} className="hover:text-ink">{f.name}</Link>)}</div></footer></>
